@@ -6,4 +6,4 @@ if (element) {
     element.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
 } else {
     console.log("❌ لم يتم العثور على العنصر!");
-}
+}  

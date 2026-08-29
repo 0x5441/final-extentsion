@@ -2,7 +2,7 @@ const repeatCount = 100; // عدد التكرارات (يمكنك تغييره)
 let currentCount = 0; // عداد التكرار
 
 function performAction() {
-    const element = document.querySelector("span[class='x1i64zmx'] span svg path");
+    const element = document.querySelector("svg[aria-label='Like']")
 
     if (element) {
         element.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, cancelable: true }));

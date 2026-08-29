@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tweet Scheduler</title>
+    <style>
+      :root {
+        --bg: #14171a;
+        --panel: #1d2125;
+        --panel-alt: #242a2f;
+        --text: #e7ecf0;
+        --muted: #8b98a5;
+        --accent: #1d9bf0;
+        --border: #2f3336;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        width: 360px;
+        min-height: 520px;
+        font-family: Arial, Helvetica, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+
+      .container {
+        padding: 16px;
+      }
+
+      h1 {
+        margin: 0 0 12px;
+        font-size: 20px;
+      }
+
+      label {
+        display: block;
+        margin: 12px 0 6px;
+        font-size: 12px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      textarea,
+      input,
+      button {
+        width: 100%;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        font: inherit;
+      }
+
+      textarea,
+      input {
+        background: var(--panel-alt);
+        color: var(--text);
+        padding: 10px 12px;
+      }
+
+      textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+
+      button {
+        background: var(--accent);
+        color: white;
+        border: none;
+        padding: 10px 14px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: opacity 0.2s ease;
+      }
+
+      button:hover {
+        opacity: 0.92;
+      }
+
+      .status {
+        margin-top: 12px;
+        min-height: 20px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .status.success {
+        color: #6ee7b7;
+      }
+
+      .status.error {
+        color: #fca5a5;
+      }
+
+      .list {
+        margin-top: 18px;
+      }
+
+      .list h2 {
+        font-size: 12px;
+        margin: 0 0 8px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      .schedule-item {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px 12px;
+        margin-bottom: 8px;
+        font-size: 12px;
+        color: var(--text);
+      }
+
+      .schedule-item strong {
+        display: block;
+        margin-bottom: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Tweet Scheduler</h1>
+
+      <form id="scheduler-form">
+        <label for="tweet-text">Tweet text</label>
+        <textarea id="tweet-text" placeholder="What would you like to post?" required></textarea>
+
+        <label for="schedule-time">Schedule time</label>
+        <input id="schedule-time" type="datetime-local" required />
+
+        <button type="submit">Schedule Tweet</button>
+      </form>
+
+      <div id="status" class="status" aria-live="polite"></div>
+
+      <div class="list">
+        <h2>Scheduled</h2>
+        <div id="schedule-list"></div>
+      </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
